@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ИИ-помощник по госзакупкам — Тендер Радар</title><meta name="description" content="Задайте вопрос об участии в госзакупках Кыргызстана: ЭП, регистрация на портале, документы, сроки, жалобы. Отвечает ИИ по закону о госзакупках — бесплатно, на русском и кыргызском.">
+<meta property="og:title" content="ИИ-помощник по госзакупкам — Тендер Радар"><meta property="og:description" content="Задайте вопрос об участии в госзакупках Кыргызстана: ЭП, регистрация на портале, документы, сроки, жалобы. Отвечает ИИ по закону о госзакупках — бесплатно, на русском и кыргызском.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+*,button,input,textarea{font-family:var(--ff)}:root{--ff:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#0C1A2B;--panel:#13263D;--line:#22405F;--line2:#2E5276;--text:#F3F6FA;--muted:#A9B8CA;--soft:#C9D4E2;--green:#34E0A1;--amber:#FFB547}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--text);font-size:17px;line-height:1.55}
+a{color:var(--green)}.wrap{max-width:760px;margin:0 auto;padding:0 16px;min-height:100%;display:flex;flex-direction:column}
+header{padding:20px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font:700 18px Unbounded,var(--ff);letter-spacing:.5px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo i{width:30px;height:30px;border:3px solid var(--green);border-radius:50%;display:inline-block;position:relative}
+.logo i:after{content:"";position:absolute;inset:6px;border:3px solid var(--green);border-radius:50%}
+.top{display:flex;gap:8px;align-items:center}.lang button{background:none;border:1px solid var(--line2);color:var(--soft);padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:700}
+.lang button.on{background:var(--green);color:var(--bg);border-color:var(--green)}.back{color:var(--green);text-decoration:none;font-weight:700;font-size:15px}
+h1{font:700 clamp(22px,4.5vw,32px)/1.2 Unbounded,var(--ff);margin:14px 0 4px}h1 em{color:var(--green);font-style:normal}
+.lead{color:var(--muted);font-size:15px;margin:0 0 10px}
+#log{flex:1;display:flex;flex-direction:column;gap:12px;padding:8px 0 16px}
+.m{max-width:88%;padding:12px 16px;border-radius:18px;white-space:pre-wrap;word-wrap:break-word}
+.m.u{align-self:flex-end;background:var(--green);color:var(--bg);border-bottom-right-radius:6px;font-weight:600}
+.m.a{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:6px}
+.m.err{border-color:var(--amber);color:var(--amber)}.m.wait{color:var(--muted)}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.ex button{background:none;border:1px solid var(--line2);color:var(--soft);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px;text-align:left}
+.ex button:hover{border-color:var(--green);color:var(--green)}
+form{position:sticky;bottom:0;background:var(--bg);padding:10px 0 14px;display:flex;gap:8px;border-top:1px solid var(--line)}
+textarea{flex:1;resize:none;background:var(--panel);color:var(--text);border:1px solid var(--line2);border-radius:16px;padding:12px 14px;font-size:16px;max-height:140px}
+textarea:focus{outline:none;border-color:var(--green)}
+.send{background:var(--green);color:var(--bg);border:0;border-radius:16px;padding:0 18px;font-weight:800;font-size:16px;cursor:pointer}.send:disabled{opacity:.5}
+.note{color:var(--muted);font-size:13px;margin:0 0 10px}.hp{position:absolute;left:-9999px}
+</style><script data-goatcounter="https://tender-radar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body><div class="wrap">
+<header><a class="logo" href="./"><i></i>ТЕНДЕР РАДАР</a>
+<div class="top"><div class="lang"><button type="button" id="l-ru" class="on">РУС</button> <button type="button" id="l-ky">КЫР</button></div><a class="back" href="./">← <span data-t="back">Закупки</span></a></div></header>
+<h1 data-t="h1">🤖 <em>ИИ-помощник</em> по госзакупкам</h1>
+<p class="lead" data-t="lead">ЭП, регистрация на портале, документы, сроки, жалобы — спросите своими словами. Отвечает ИИ по Закону КР «О государственных закупках» и инструкциям портала.</p>
+<div id="log"></div>
+<div class="ex" id="ex"></div>
+<p class="note"><span data-t="note">Ответы готовит ИИ — перед подачей сверяйтесь с документацией закупки. Удобнее в телефоне?</span> <a href="https://t.me/tender_radar_help_bot?start=site" target="_blank" rel="noopener" data-goatcounter-click="chat-to-tg" data-t="tg">Помощник в Telegram</a></p>
+<form id="f"><input class="hp" name="website" tabindex="-1" autocomplete="off">
+<textarea id="q" rows="1" maxlength="1500" placeholder="Напишите вопрос…"></textarea><button class="send" id="b" type="submit">➤</button></form>
+</div>
+<script>
+const API="https://tender-radar-help.rakhmatovulan3.workers.dev/api/chat";
+const TX={ru:{back:"Закупки",h1:'🤖 <em>ИИ-помощник</em> по госзакупкам',lead:"ЭП, регистрация на портале, документы, сроки, жалобы — спросите своими словами. Отвечает ИИ по Закону КР «О государственных закупках» и инструкциям портала.",note:"Ответы готовит ИИ — перед подачей сверяйтесь с документацией закупки. Удобнее в телефоне?",tg:"Помощник в Telegram",ph:"Напишите вопрос…",wait:"Ищу ответ в законе…",err:"Нет связи с помощником. Попробуйте ещё раз.",
+hi:"Здравствуйте! Я помогу разобраться с госзакупками Кыргызстана. Выберите вопрос ниже или напишите свой.",
+ex:["Что нужно, чтобы подать первую заявку?","Как получить электронную подпись?","Сколько дней на подачу при запросе котировок?","Почему могут отклонить заявку?","Как обжаловать результаты закупки?"]},
+ky:{back:"Сатып алуулар",h1:'🤖 Мамлекеттик сатып алуулар боюнча <em>ЖИ жардамчы</em>',lead:"ЭКК, порталда катталуу, документтер, мөөнөттөр, даттануулар — өз сөзүңүз менен сураңыз. ЖИ «Мамлекеттик сатып алуулар жөнүндө» мыйзамдын жана порталдын нускамаларынын негизинде жооп берет.",note:"Жоопту ЖИ даярдайт — арыз берүүдөн мурун сатып алуунун документтерин текшериңиз. Телефондо ыңгайлуубу?",tg:"Telegram'дагы жардамчы",ph:"Сурооңузду жазыңыз…",wait:"Мыйзамдан жооп издеп жатам…",err:"Жардамчы менен байланыш жок. Кайра аракет кылыңыз.",
+hi:"Саламатсызбы! Кыргызстандагы мамлекеттик сатып алууларды түшүнүүгө жардам берем. Төмөндөгү суроону тандаңыз же өзүңүздүкүн жазыңыз.",
+ex:["Биринчи арызды берүү үчүн эмне керек?","Электрондук кол тамганы кантип алса болот?","Баа сунуштарын суроодо канча күн берилет?","Арызды эмне үчүн четке кагышы мүмкүн?","Сатып алуунун жыйынтыгына кантип даттанса болот?"]}};
+let lang="ru",hist=[],busy=false;
+const $=id=>document.getElementById(id),log=$("log"),q=$("q"),b=$("b");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const link=s=>esc(s).replace(/(https?:\/\/[^\s<)]+|@tender_radar_help_bot)/g,m=>m[0]=="@"?'<a href="https://t.me/'+m.slice(1)+'" target="_blank" rel="noopener">'+m+'</a>':'<a href="'+m+'" target="_blank" rel="noopener">'+m+'</a>');
+function add(cls,text){const d=document.createElement("div");d.className="m "+cls;d.innerHTML=link(text);log.appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});return d}
+function setLang(l){lang=l;$("l-ru").classList.toggle("on",l=="ru");$("l-ky").classList.toggle("on",l=="ky");document.documentElement.lang=l;
+document.querySelectorAll("[data-t]").forEach(e=>{const v=TX[l][e.dataset.t];if(v)e.innerHTML=v});q.placeholder=TX[l].ph;
+if(!hist.length){log.innerHTML="";add("a",TX[l].hi)}const ex=$("ex");ex.innerHTML="";if(!hist.length)TX[l].ex.forEach(t=>{const x=document.createElement("button");x.type="button";x.textContent=t;x.onclick=()=>ask(t);ex.appendChild(x)})}
+async function ask(text){text=text.trim();if(!text||busy)return;busy=true;b.disabled=true;$("ex").innerHTML="";q.value="";q.style.height="";
+add("u",text);hist.push({role:"user",content:text});const w=add("a wait",TX[lang].wait);
+try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:hist.slice(-6),lang,website:document.querySelector(".hp").value})});
+const d=await r.json().catch(()=>({}));w.remove();
+if(d.ok&&d.answer){add("a",d.answer);hist.push({role:"assistant",content:d.answer})}else{hist.pop();add("a err",d.error||TX[lang].err)}
+if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"chat-question",event:true})}
+catch(e){w.remove();hist.pop();add("a err",TX[lang].err)}busy=false;b.disabled=false;q.focus()}
+$("f").onsubmit=e=>{e.preventDefault();ask(q.value)};
+q.addEventListener("keydown",e=>{if(e.key=="Enter"&&!e.shiftKey){e.preventDefault();ask(q.value)}});
+q.addEventListener("input",()=>{q.style.height="auto";q.style.height=Math.min(q.scrollHeight,140)+"px"});
+$("l-ru").onclick=()=>setLang("ru");$("l-ky").onclick=()=>setLang("ky");
+setLang(/ky|kg/.test(location.hash+navigator.language)&&location.hash!="#ru"?"ky":"ru");
+</script></body></html>
