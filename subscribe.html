@@ -57,6 +57,13 @@ const API='https://tender-radar-help.rakhmatovulan3.workers.dev',f=document.getE
 email=f.querySelector('[name=email]');
 f.querySelectorAll('[name=ch]').forEach(r=>r.addEventListener('change',()=>{email.style.display=f.ch.value==='email'?'block':'none'}));
 function say(t,ok){msg.className=ok?'ok':'err';msg.innerHTML=t}
+// готовые настройки из ссылки: ?for=psd — для проектировщиков, ?s=Отрасль&kw=слова
+const P=new URLSearchParams(location.search),W={'psd': {'s': 'Проектирование', 'kw': 'псд, проектно, проектной, проектных, проектиров, рабочего проекта, рабочий проект, разработка проекта, сметной, долбоор', 'h': 'Закупки на <em>ПСД</em> — сразу вам', 'p': 'Школы, детсады, дороги, водоснабжение: новые закупки на разработку ПСД по всей стране. Отрасль и слова уже отмечены — выберите области и нажмите «Подписаться». Бесплатно, отписаться можно в любой момент.'}, 'stroy': {'s': 'Строительство и ремонт', 'kw': '', 'min': '1000000', 'h': 'Стройка и ремонт: <em>подходящие</em> закупки', 'p': 'Пришлём новую закупку сразу после публикации. По закупкам с портала ЭГЗ покажем, что нужно: опыт, деньги, техника, гарантии, — и сообщим об отмене или переносе. Выберите работы и области. Бесплатно, отписаться можно в любой момент.', 'k': {'Школы, детсады, больницы': 'школ, мектеп, детск, больниц', 'Дороги и асфальт': 'дорог, асфальт', 'Водоснабжение': 'водоснаб, водопровод', 'Ремонт и кровля': 'ремонт, кровл'}}}[P.get('for')];
+if(W){document.querySelector('h1').innerHTML=W.h;document.querySelector('.lead').textContent=W.p}
+const S=W?[W.s]:P.getAll('s');f.querySelectorAll('[name=s]').forEach(x=>{if(S.includes(x.value))x.checked=true});
+f.kw.value=W?W.kw:(P.get('kw')||'').slice(0,200);if(W&&W.min)f.min.value=W.min;
+if(W&&W.k){const fs=document.createElement('fieldset');fs.innerHTML='<legend>Какие работы</legend><p class="hint">Можно несколько. Ничего не выбрано — вся стройка.</p><div class="chips">'+Object.keys(W.k).map(x=>'<label class="ch"><input type="checkbox" name="k"><span>'+x+'</span></label>').join('')+'</div>';
+ f.prepend(fs);fs.addEventListener('change',()=>{f.kw.value=Object.values(W.k).filter((_,i)=>fs.querySelectorAll('input')[i].checked).join(', ')})}
 f.addEventListener('submit',async e=>{e.preventDefault();
  const v=n=>[...f.querySelectorAll('[name='+n+']:checked')].map(x=>x.value);
  const data={sectors:v('s'),regions:v('r'),min:+f.min.value,keywords:f.kw.value,channel:f.ch.value,email:email.value.trim(),website:f.website.value};
